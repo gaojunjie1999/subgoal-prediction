@@ -1,0 +1,58 @@
+# WANDB配置文件
+# 用于Sub-goal预测项目的实验跟踪
+
+# 项目配置
+project: "subgoal-prediction"
+entity: null  # 设置为你的WANDB用户名或团队名
+
+# 实验标签
+tags:
+  - "subgoal-prediction"
+  - "llava"
+  - "gill-mapper"
+  - "vit"
+  - "visual-navigation"
+
+# 监控的指标
+metrics:
+  train:
+    - "step_loss"
+    - "avg_loss"
+    - "epoch_loss"
+    - "learning_rate"
+  val:
+    - "loss"
+  best:
+    - "val_loss"
+    - "epoch"
+
+# 模型配置
+model:
+  llava_model: "lmms-lab/llava-onevision-qwen2-7b-ov"
+  vit_model: "google/vit-base-patch16-224"
+  num_queries: 4
+  freeze_llava: true
+  freeze_vit: true
+
+# 训练配置
+training:
+  batch_size: 4
+  num_epochs: 50
+  learning_rate: 1e-4
+  weight_decay: 0.01
+  grad_accum_steps: 4
+  k_steps: 8
+
+# 数据配置
+data:
+  data_root: "/mnt/hdd/go_stanford_depth_output"
+  train_ratio: 0.8
+  val_ratio: 0.1
+  test_ratio: 0.1
+
+# 保存配置
+save:
+  save_dir: "./checkpoints"
+  log_dir: "./logs"
+  save_freq: 5
+  eval_freq: 1

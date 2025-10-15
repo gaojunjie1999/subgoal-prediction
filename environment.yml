@@ -1,0 +1,61 @@
+name: subgoal_prediction
+channels:
+  - pytorch
+  - nvidia
+  - conda-forge
+  - defaults
+
+dependencies:
+  - python=3.10
+  - pip
+  
+  # PyTorch with CUDA
+  - pytorch::pytorch>=2.1.0
+  - pytorch::torchvision>=0.16.0
+  - pytorch::torchaudio>=2.1.0
+  - pytorch::pytorch-cuda=11.8
+  
+  # CUDA toolkit
+  - nvidia::cuda-toolkit=11.8
+  
+  # Basic scientific computing
+  - numpy>=1.21.0
+  - scipy>=1.7.0
+  
+  # Image processing
+  - pillow>=9.0.0
+  - opencv>=4.5.0
+  
+  # Utilities
+  - tqdm>=4.64.0
+  
+  # Pip dependencies (not available in conda)
+  - pip:
+    # Transformers (需要较新版本支持 LLaVA 和 DINOv2)
+    - transformers>=4.37.0
+    - accelerate>=0.25.0
+    - tokenizers>=0.15.0
+    
+    # Quantization (optional, for memory efficiency)
+    - bitsandbytes>=0.41.0
+    
+    # Training monitoring
+    - wandb>=0.16.0
+    - tensorboard>=2.14.0
+    
+    # Visualization
+    - matplotlib>=3.5.0
+    - seaborn>=0.12.0
+    
+    # Additional utilities
+    - scikit-learn>=1.1.0
+    - einops>=0.7.0
+    - timm>=0.9.0
+    
+    # LLaVA-NeXT dependencies
+    - sentencepiece>=0.1.99
+    - protobuf>=3.20.0
+    - gradio>=4.0.0
+    - markdown2[all]>=2.4.0
+    - pydantic>=2.0.0
+
